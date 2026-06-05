@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CMS Login – Display Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="center-wrapper">
+    <div class="card">
+      <h1>Display Board CMS</h1>
+      <p class="subtitle">Mahatme Eye Hospital &amp; College – Admin Login</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">
+          Login
+        </button>
+      </form>
+
+      <p style="font-size:11px; color:#9ca3af; margin-top:10px;">
+        Demo credentials: <b>admin</b> / <b>admin123</b>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Simple front-end only login
+    const form = document.getElementById('loginForm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      // Hardcoded demo user
+      if (username === 'admin' && password === 'admin123') {
+        // Mark "logged in" in localStorage
+        localStorage.setItem('cmsLoggedIn', 'true');
+        // Redirect to admin dashboard
+        window.location.href = 'admin.html';
+      } else {
+        alert('Invalid credentials. Use admin / admin123 for demo.');
+      }
+    });
+  </script>
+</body>
+</html>

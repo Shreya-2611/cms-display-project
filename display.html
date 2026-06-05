@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Display Board</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Poppins, sans-serif;
+            color: cyan;
+            font-size: 40px;
+            text-align: center;
+        }
+        .fade {
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+
+<div id="display" class="fade"></div>
+
+<script>
+    // Dummy messages for now
+    const messages = [
+        "👁 Welcome to Mahatme Eye Hospital",
+        "✅ Dr. Mehta OPD: 10 AM - 4 PM",
+        "⚠ Emergency Ward Open 24/7",
+        "📢 Next Token: 42"
+    ];
+
+    let index = 0;
+    function showMessage() {
+        const display = document.getElementById("display");
+        display.innerHTML = messages[index];
+        display.classList.add("fade");
+
+        setTimeout(() => {
+            display.classList.remove("fade");
+        }, 1200);
+
+        index = (index + 1) % messages.length;
+    }
+
+    showMessage();
+    setInterval(showMessage, 3000);
+</script>
+
+</body>
+</html>
